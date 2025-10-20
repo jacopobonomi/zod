@@ -21,14 +21,12 @@ export /*@__NO_SIDE_EFFECTS__*/ function $constructor<T extends ZodTrait, D = T[
 ): $constructor<T, D> {
   function init(inst: T, def: D) {
     if (!inst._zod) {
-      Object.defineProperty(inst, "_zod", {
-        value: {
-          def,
-          constr: _,
-          traits: new Set(),
-        },
-        enumerable: false,
-      });
+      inst._zod = {
+        def,
+        constr: _,
+        traits: new Set(),
+      };
+      Object.defineProperty(inst, "_zod", { enumerable: false });
     }
 
     if (inst._zod.traits.has(name)) {
